@@ -469,7 +469,6 @@ document.getElementById('chartMode').addEventListener('change',e=>{const credits
   });
   document.addEventListener('DOMContentLoaded', function() {
     var btn = toggle();
-    if (btn) btn.addEventListener('click', window.toggleGradTrackSidebar);
     var nav = document.getElementById('nav');
     if (nav) nav.addEventListener('click', function(e) {
       if (e.target.closest('button') && window.matchMedia('(max-width: 800px)').matches) {
