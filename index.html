@@ -523,4 +523,32 @@ document.getElementById('chartMode').addEventListener('change',e=>{const credits
   });
 })();
 </script>
-<script>(function(){const key='gradtrack-selected-student';const input=document.getElementById('globalStudent');if(!input)return;let selected='Esther Mahima';try{selected=localStorage.getItem(key)||selected}catch(e){}input.value=selected;function apply(){const v=input.value.trim();if(v!=='Esther Mahima'){document.getElementById('studentSwitchStatus').textContent='Select a student from the available list';input.value=selected;return}selected=v;try{localStorage.setItem(key,selected)}catch(e){}document.getElementById('studentSwitchStatus').textContent='Student context active';document.querySelectorAll('[data-student-name]').forEach(el=>el.textContent=selected)}input.addEventListener('change',apply);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}});document.querySelectorAll('[data-student-name]').forEach(el=>el.textContent=selected)})();</script></body></html>
+<script>(function(){const key='gradtrack-selected-student';const input=document.getElementById('globalStudent');if(!input)return;let selected='Esther Mahima';try{selected=localStorage.getItem(key)||selected}catch(e){}input.value=selected;function apply(){const v=input.value.trim();if(v!=='Esther Mahima'){document.getElementById('studentSwitchStatus').textContent='Select a student from the available list';input.value=selected;return}selected=v;try{localStorage.setItem(key,selected)}catch(e){}document.getElementById('studentSwitchStatus').textContent='Student context active';document.querySelectorAll('[data-student-name]').forEach(el=>el.textContent=selected)}input.addEventListener('change',apply);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}});document.querySelectorAll('[data-student-name]').forEach(el=>el.textContent=selected)})();</script><script>
+(function(){
+ const admin=new URLSearchParams(location.search).get('mode')==='admin';
+ const nav=document.getElementById('nav');
+ const hero=document.querySelector('.hero');
+ const heading=hero.querySelector('h1');
+ const copy=hero.querySelector('.hero-copy p');
+ const actions=hero.querySelector('.top-actions');
+ const key='gradtrack-selected-student';
+ let selected='Esther Mahima';
+ try{selected=localStorage.getItem(key)||selected}catch(e){}
+ if(admin){
+  document.title='GradTrack — Admin Student Dashboard';
+  nav.setAttribute('aria-label','Admin workspace');
+  nav.innerHTML="<a href=\"student-profile.html\"><span class=\"ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.5-4 3.5-6 8-6s7.5 2 8 6\"/></svg></span><span>Student Profile</span></a><a href=\"student-academics.html\"><span class=\"ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 8 12 3l10 5-10 5L2 8Z\"/><path d=\"M6 10v5c3 3 9 3 12 0v-5M22 8v7\"/></svg></span><span>Student Grade Import</span></a><a class=\"active\" href=\"index.html?mode=admin\"><span class=\"ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z\"/></svg></span><span>Student Facing Dashboard</span></a><a href=\"gpa-report.html\"><span class=\"ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 3h14a2 2 0 0 1 2 2v16H3V5a2 2 0 0 1 2-2Z\"/><path d=\"M7 8h10M7 12h10M7 16h6\"/></svg></span><span>Comprehensive GPA Report</span></a><a href=\"print-reports.html\"><span class=\"ico\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z\"/><path d=\"M14 3v5h5M8 12h8M8 16h8\"/></svg></span><span>Print Reports</span></a>";
+  heading.textContent='Student Dashboard';
+  copy.textContent='Administrator preview — review the selected student’s academic overview and progress.';
+  actions.innerHTML='<div class="admin-student-select"><label for="globalStudent">SELECT STUDENT</label><input id="globalStudent" list="gradtrackStudents" value="Esther Mahima" autocomplete="off"><datalist id="gradtrackStudents"><option value="Esther Mahima"></option></datalist><small id="studentSwitchStatus">Student context active</small></div><span class="admin-preview-tag">ADMIN VIEW</span>'+actions.querySelector('.avatar').outerHTML+'<button class="round" id="profileMenu" title="Profile menu">⌄</button>';
+  const input=document.getElementById('globalStudent'); input.value=selected;
+  function apply(){const v=input.value.trim();if(v!=='Esther Mahima'){document.getElementById('studentSwitchStatus').textContent='Select a student from the available list';input.value=selected;return}selected=v;try{localStorage.setItem(key,selected)}catch(e){}document.getElementById('studentSwitchStatus').textContent='Student context active';}
+  input.addEventListener('change',apply);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}});
+ }else{
+  document.title='GradTrack — Student Dashboard';
+  nav.setAttribute('aria-label','Student navigation');
+  heading.innerHTML='Hi <span>Esther,</span>';
+  copy.textContent='Here’s your academic overview — track your progress, performance, and path to graduation.';
+ }
+})();
+</script></body></html>
