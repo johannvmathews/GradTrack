@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="150" viewBox="0 0 620 150" role="img" aria-labelledby="title desc">
+<title id="title">GradTrack</title><desc id="desc">GradTrack academic progress platform logo on a transparent background.</desc>
+<g fill="none" stroke="#19c9c7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 46 79 18l61 28-61 28L18 46Z" fill="#19c9c7" stroke="none"/>
+<path d="M42 58v24c20 18 54 18 74 0V58M140 47v39"/>
+<circle cx="79" cy="67" r="13" fill="#19c9c7" stroke="none"/>
+<path d="M54 112c4-18 13-27 25-27s21 9 25 27"/>
+</g>
+<text x="170" y="83" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="66" font-weight="750" letter-spacing="-2">GradTrack</text>
+<text x="174" y="119" fill="#c7e6ef" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="500" letter-spacing="3.2">ACADEMIC INTELLIGENCE</text>
+</svg>
